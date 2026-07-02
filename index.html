@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Abhinav Raj – Senior Talent & Staffing Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f5f3;
+    --surface: #ffffff;
+    --surface-alt: #f9f9f8;
+    --border: rgba(0,0,0,0.08);
+    --text-primary: #1a1a18;
+    --text-secondary: #4a4a47;
+    --text-muted: #888884;
+    --green: #1D9E75;
+    --green-dark: #0F6E56;
+    --green-light: #E1F5EE;
+    --radius: 10px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 2.5rem auto;
+    background: var(--surface);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 32px rgba(0,0,0,0.07);
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0f2a4a 0%, #1a3d6e 60%, #0d5c4a 100%);
+    padding: 3rem 2.5rem 2.5rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.07);
+    pointer-events: none;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: -50px; left: -50px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.05);
+    pointer-events: none;
+  }
+  .avatar {
+    width: 76px; height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1D9E75, #378ADD);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 600; color: #fff;
+    margin-bottom: 1.25rem;
+    border: 2.5px solid rgba(255,255,255,0.25);
+  }
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+  .hero-title {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.68);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+  }
+  .contact-row {
+    display: flex; flex-wrap: wrap; gap: 0.65rem;
+  }
+  .chip {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.88);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background 0.2s;
+  }
+  .chip:hover { background: rgba(255,255,255,0.2); }
+
+  /* Sections */
+  .section {
+    padding: 1.75rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+  .sec-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.1rem;
+  }
+
+  /* Stats */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 12px;
+  }
+  .stat-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--green);
+    line-height: 1;
+  }
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+
+  /* Impact */
+  .impact-list { display: flex; flex-direction: column; gap: 10px; }
+  .impact-item {
+    display: flex; gap: 13px; align-items: flex-start;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+  }
+  .impact-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: var(--green-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .impact-icon i { font-size: 17px; color: var(--green-dark); }
+  .impact-text { font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+  .impact-text strong { color: var(--text-primary); font-weight: 500; }
+
+  /* Experience */
+  .exp-item {
+    margin-bottom: 1.4rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .exp-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 4px; margin-bottom: 3px;
+  }
+  .exp-role { font-size: 14.5px; font-weight: 500; color: var(--text-primary); }
+  .exp-date { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .exp-company { font-size: 13px; color: var(--green); margin-bottom: 7px; font-weight: 500; }
+  .exp-points {
+    padding-left: 1.1rem;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  /* Skills */
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  /* Tools */
+  .tools-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+  }
+  .tool-group {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+  }
+  .tool-group-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .tool-group-items {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+  }
+
+  /* Certs */
+  .cert-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .cert-item {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 12.5px; color: var(--text-secondary);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .cert-item i { font-size: 15px; color: var(--green); flex-shrink: 0; }
+
+  /* CTA */
+  .cta-bar {
+    background: linear-gradient(135deg, #0f2a4a, #1a3d6e);
+    padding: 1.75rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .cta-text { color: rgba(255,255,255,0.78); font-size: 14px; }
+  .cta-text strong { color: #fff; font-size: 16px; display: block; margin-bottom: 2px; }
+  .cta-btn {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+  }
+  .cta-btn:hover { background: var(--green-dark); }
+
+  @media (max-width: 600px) {
+    .container { margin: 0; border-radius: 0; border: none; }
+    .hero, .section, .cta-bar { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .name { font-size: 1.65rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="avatar">AR</div>
+    <div class="name">Abhinav Raj</div>
+    <div class="hero-title">Senior Talent &amp; Staffing Leader · 12+ Years</div>
+    <div class="contact-row">
+      <a class="chip" href="tel:+918340597306"><i class="ti ti-phone"></i> +91 83405 97306</a>
+      <a class="chip" href="mailto:rajabhinav525@gmail.com"><i class="ti ti-mail"></i> rajabhinav525@gmail.com</a>
+      <a class="chip" href="https://linkedin.com/in/abhinav-raja5986aa5" target="_blank"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+      <span class="chip"><i class="ti ti-map-pin"></i> Noida, India</span>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="section">
+    <div class="sec-label">At a glance</div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">12+</div><div class="stat-lbl">Years in Staffing</div></div>
+      <div class="stat-card"><div class="stat-num">8+</div><div class="stat-lbl">Years US Staffing</div></div>
+      <div class="stat-card"><div class="stat-num">30+</div><div class="stat-lbl">Team Size Led</div></div>
+      <div class="stat-card"><div class="stat-num">95%+</div><div class="stat-lbl">SLA Adherence</div></div>
+      <div class="stat-card"><div class="stat-num">20%+</div><div class="stat-lbl">Revenue Growth</div></div>
+    </div>
+  </div>
+
+  <!-- Impact -->
+  <div class="section">
+    <div class="sec-label">Key achievements</div>
+    <div class="impact-list">
+      <div class="impact-item">
+        <div class="impact-icon"><i class="ti ti-users"></i></div>
+        <div class="impact-text"><strong>Led a 30+ member delivery team</strong> — owned staffing outcomes across multi-LOB enterprise accounts including demand-supply matching, pipeline governance, SLA adherence, and escalation management at scale.</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-icon"><i class="ti ti-trending-up"></i></div>
+        <div class="impact-text"><strong>20%+ revenue growth via workforce strategy</strong> — identified capacity gaps, repositioned talent proactively, and expanded service offerings (T&amp;M, managed services, RPO) converting demand shifts into growth opportunities.</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-icon"><i class="ti ti-chart-bar"></i></div>
+        <div class="impact-text"><strong>95%+ SLA adherence across enterprise programs</strong> — built KPI dashboards tracking time-to-fill, submission quality, fill rate, and offer acceptance driving predictable, high-quality staffing outcomes.</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-icon"><i class="ti ti-rocket"></i></div>
+        <div class="impact-text"><strong>Development-first deployment</strong> — matched engineers and analysts to roles aligned with individual growth trajectories, strengthening retention and reducing early attrition through structured onboarding frameworks.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Experience -->
+  <div class="section">
+    <div class="sec-label">Experience</div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-role">Tactical Head / Talent Acquisition Manager</span>
+        <span class="exp-date">Sep 2025 – Present</span>
+      </div>
+      <div class="exp-company">Search Tactics · Noida</div>
+      <ul class="exp-points">
+        <li>End-to-end talent deployment and delivery management across client accounts</li>
+        <li>Full candidate lifecycle: sourcing → screening → VMS management → onboarding</li>
+        <li>BGV coordination via Checkr, OneSource, Accurate Background</li>
+        <li>Coaching and KPI accountability for high-performing recruitment team</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-role">Senior Service Delivery Manager / TA Manager</span>
+        <span class="exp-date">Sep 2017 – Sep 2025</span>
+      </div>
+      <div class="exp-company">The Crox Group · Noida</div>
+      <ul class="exp-points">
+        <li>Owned end-to-end staffing for US &amp; LATAM enterprise accounts (W2, C2C, 1099 + perm)</li>
+        <li>Primary liaison between VP/C-suite clients, MSP coordinators, and internal recruiting teams</li>
+        <li>VMS governance across Beeline, Fieldglass, SuccessFactors with audit-ready documentation</li>
+        <li>Led and scaled 30+ member recruiting organization with structured coaching programs</li>
+        <li>Delivered data-driven insights on utilization trends, fill rates, and capacity gaps</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-role">Sourcer / Recruiter / Business Development Manager</span>
+        <span class="exp-date">Jan 2014 – Aug 2017</span>
+      </div>
+      <div class="exp-company">INA Solution · Patna</div>
+      <ul class="exp-points">
+        <li>Acquired and managed RPO &amp; direct staffing accounts, exceeding sales targets by 20%+</li>
+        <li>Full-cycle recruitment across W2, C2C, and 1099 models in technology talent</li>
+        <li>Led team of technical recruiters and built screening &amp; assessment frameworks</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="section">
+    <div class="sec-label">Core competencies</div>
+    <div class="skills-grid">
+      <span class="skill-tag">US Staffing Leadership</span>
+      <span class="skill-tag">MSP / VMS Management</span>
+      <span class="skill-tag">Demand-Supply Matching</span>
+      <span class="skill-tag">KPI &amp; Analytics Dashboards</span>
+      <span class="skill-tag">Workforce Planning</span>
+      <span class="skill-tag">People Leadership</span>
+      <span class="skill-tag">Account Expansion</span>
+      <span class="skill-tag">P&amp;L Management</span>
+      <span class="skill-tag">Pricing &amp; Margin Optimization</span>
+      <span class="skill-tag">Compliance &amp; Risk Management</span>
+      <span class="skill-tag">ATS / CRM Optimization</span>
+      <span class="skill-tag">Contract &amp; Perm Hiring</span>
+      <span class="skill-tag">IT Recruitment</span>
+      <span class="skill-tag">Process Excellence</span>
+      <span class="skill-tag">Onboarding Frameworks</span>
+      <span class="skill-tag">W2 / C2C / 1099</span>
+    </div>
+  </div>
+
+  <!-- Tools -->
+  <div class="section">
+    <div class="sec-label">Tools &amp; platforms</div>
+    <div class="tools-section">
+      <div class="tool-group">
+        <div class="tool-group-label">ATS</div>
+        <div class="tool-group-items">Bullhorn · JobDiva · Ceipal<br>HireVue · Manatal · JazzHR</div>
+      </div>
+      <div class="tool-group">
+        <div class="tool-group-label">MSP / VMS</div>
+        <div class="tool-group-items">Beeline · SAP Fieldglass<br>SuccessFactors · iBegins</div>
+      </div>
+      <div class="tool-group">
+        <div class="tool-group-label">Sourcing</div>
+        <div class="tool-group-items">LinkedIn Recruiter · Dice<br>Monster · Indeed · ZipRecruiter</div>
+      </div>
+      <div class="tool-group">
+        <div class="tool-group-label">Productivity</div>
+        <div class="tool-group-items">MS Excel · PowerPoint<br>Google Workspace</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certifications -->
+  <div class="section">
+    <div class="sec-label">Certifications</div>
+    <div class="cert-list">
+      <div class="cert-item"><i class="ti ti-certificate"></i> Naukri Maestro Recruiter Foundation</div>
+      <div class="cert-item"><i class="ti ti-certificate"></i> Career Essentials in Generative AI – Microsoft</div>
+      <div class="cert-item"><i class="ti ti-certificate"></i> Advanced Prompt Engineering with ChatGPT</div>
+      <div class="cert-item"><i class="ti ti-certificate"></i> Employer Branding &amp; Recruitment Strategy</div>
+      <div class="cert-item"><i class="ti ti-certificate"></i> Microsoft Security Essentials Professional</div>
+      <div class="cert-item"><i class="ti ti-certificate"></i> Agile Metrics: Tracking Progress &amp; Value</div>
+      <div class="cert-item"><i class="ti ti-certificate"></i> Fundamentals of Cloud Computing</div>
+      <div class="cert-item"><i class="ti ti-certificate"></i> Fundamentals of Cybersecurity</div>
+    </div>
+  </div>
+
+  <!-- Education -->
+  <div class="section">
+    <div class="sec-label">Education</div>
+    <div class="exp-item" style="margin-bottom:0;padding-bottom:0;border-bottom:none">
+      <div class="exp-header">
+        <span class="exp-role">Bachelor of Science</span>
+        <span class="exp-date">2014</span>
+      </div>
+      <div class="exp-company">Sabarmati University</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-bar">
+    <div class="cta-text">
+      <strong>Open to new opportunities</strong>
+      Noida · US Staffing · Delivery &amp; Talent Leadership
+    </div>
+    <a class="cta-btn" href="mailto:rajabhinav525@gmail.com">Get in touch</a>
+  </div>
+
+</div>
+</body>
+</html>
